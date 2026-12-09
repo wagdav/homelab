@@ -3,7 +3,7 @@
     url = "github:edolstra/flake-compat";
     flake = false;
   };
-  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
   inputs.nixos-hardware = {
     url = "github:NixOS/nixos-hardware";
     inputs.nixpkgs.follows = "nixpkgs";
