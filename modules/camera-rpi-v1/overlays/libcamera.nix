@@ -13,8 +13,8 @@ final: prev: {
     src = prev.fetchFromGitHub {
       owner = "raspberrypi";
       repo = "libcamera";
-      rev = "v0.7.1+rpt20260609";
-      sha256 = "sha256-qSCaAW5WuHcdg+i6YVLEF0rj3uM0Usw+I+hjde7yWvQ=";
+      rev = "v0.8.0+rpt20261104";
+      sha256 = "sha256-mw712B2f6nAOdoulJESYIf7+vbLGIafsMX4XXfOP4LI=";
     };
   });
 }
