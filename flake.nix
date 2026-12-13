@@ -58,11 +58,13 @@
         mqtt-dash-listen = {
           type = "app";
           program = "${mqtt-dash-listen}/bin/mqtt-dash-listen";
+          meta.description = "Print the metrics published by the MQTT Dash app";
         };
 
         dashboard-linter = {
           type = "app";
           program = "${dashboard-linter}/bin/dashboard-linter";
+          meta.description = "Lint the Grafana dashboards";
         };
       };
 
