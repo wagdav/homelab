@@ -46,9 +46,9 @@ in
 
   services.bazarr = {
     enable = true;
-    # Bazarr has no declarative `settings` option: configure the base URL
-    # (Settings > General > URL Base = "/subs") and authentication through
-    # the web UI. To configure bazarr the first time, open the port 6767.
+    # The base URL (Settings > General > URL Base = "/subs") and authentication
+    # are configured through the web UI, not through `settings`. To configure
+    # bazarr the first time, open the port 6767.
   };
   # Allow bazarr to see the media managed by radarr/sonarr so it can fetch
   # and write subtitles alongside it.
@@ -119,7 +119,7 @@ in
             proxyPass = "http://127.0.0.1:${toString config.services.sonarr.settings.server.port}";
           };
           "/subs" = {
-            proxyPass = "http://127.0.0.1:${toString config.services.bazarr.listenPort}";
+            proxyPass = "http://127.0.0.1:${toString config.services.bazarr.settings.general.port}";
           };
           "/transmission" = {
             extraConfig = ''
