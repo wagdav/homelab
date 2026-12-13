@@ -16,6 +16,7 @@
 , libpng
 , libtiff
 , libX11
+, wayland
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -40,6 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
     libpng
     libtiff
     libX11
+    wayland
   ];
 
   nativeBuildInputs = [
