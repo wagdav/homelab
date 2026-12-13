@@ -18,6 +18,7 @@
 , libX11
 , wayland
 , wayland-protocols
+, wayland-scanner
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -51,6 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
     ninja
     pkg-config
     wayland-protocols
+    wayland-scanner
   ];
 
   env.NIX_CFLAGS_COMPILE = toString [
