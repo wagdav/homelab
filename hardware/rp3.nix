@@ -18,10 +18,10 @@ in
 
   hardware.enableRedistributableFirmware = true;
 
-  services.journald.extraConfig = ''
-    Storage = volatile
-    RuntimeMaxFileSize = 10M
-  '';
+  services.journald.settings.Journal = {
+    Storage = "volatile";
+    RuntimeMaxFileSize = "10M";
+  };
 
   fileSystems."/" =
     {

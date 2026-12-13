@@ -8,10 +8,10 @@ in
 {
   nixpkgs.system = "aarch64-linux";
 
-  services.journald.extraConfig = ''
-    Storage = volatile
-    RuntimeMaxFileSize = 10M
-  '';
+  services.journald.settings.Journal = {
+    Storage = "volatile";
+    RuntimeMaxFileSize = "10M";
+  };
 
   fileSystems."/" =
     {
