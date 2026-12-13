@@ -17,6 +17,7 @@
 , libtiff
 , libX11
 , wayland
+, wayland-protocols
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -49,6 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
     meson
     ninja
     pkg-config
+    wayland-protocols
   ];
 
   env.NIX_CFLAGS_COMPILE = toString [
