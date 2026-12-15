@@ -8,6 +8,7 @@
     ./modules/consul/client.nix
     ./modules/jellyfin-tv.nix
     ./modules/remote-builder
+    ./modules/rpi-kernel-u128.nix
     ./modules/server.nix
     ./modules/vpn.nix
   ];
