@@ -65,7 +65,7 @@ in
         {
           mapping = [
             {
-              field = "POWER";
+              fields = [ "POWER" ];
               value_mappings = {
                 ON = 1;
                 OFF = 0;
@@ -76,7 +76,7 @@ in
         {
           mapping = [
             {
-              field = "device";
+              fields = [ "device" ];
               dest = "room";
               value_mappings = {
                 "tasmota_082320" = "Living room";
