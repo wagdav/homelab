@@ -71,6 +71,10 @@ in
       rpc-host-whitelist-enabled = true;
       rpc-host-whitelist = config.networking.hostName;
       ratio-limit-enabled = true;
+      # Group-writable downloads: with fs.protected_hardlinks=1, radarr/sonarr
+      # (members of the transmission group) need read+write on a file to
+      # hardlink it into the media tree; otherwise they fall back to copying.
+      umask = "002";
     };
   };
 
