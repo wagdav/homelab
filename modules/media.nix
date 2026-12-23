@@ -133,6 +133,9 @@ in
           };
           "/stream" = {
             proxyPass = "http://127.0.0.1:8096"; # Jellyfin
+            # Forward WebSocket upgrades: Jellyfin's remote-control socket
+            # (<base>/socket) is how clients cast to devices ("Play On").
+            proxyWebsockets = true;
           };
         };
       };
