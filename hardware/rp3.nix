@@ -29,6 +29,21 @@ in
       fsType = "ext4";
     };
 
+  # The firmware partition of the SD image. The firmware reads config.txt and
+  # applies its dtoverlays (e.g. camera_auto_detect for the camera module) to
+  # its own device tree; U-Boot then keeps that tree instead of loading the
+  # generation's, so the overlays take effect.
+  fileSystems."/boot/firmware" = {
+    device = "/dev/disk/by-label/FIRMWARE";
+    fsType = "vfat";
+    options = [ "nofail" ];
+  };
+
+  hardware.raspberry-pi.firmware = {
+    enable = true;
+    uboot.enable = true;
+  };
+
   networking = {
     hostName = name;
   };
