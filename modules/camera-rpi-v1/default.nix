@@ -3,8 +3,6 @@
 
 let
 
-  libcamera_overlay = (import ./overlays/libcamera.nix);
-
   rpicam-apps_overlay = _final: prev: {
     rpicam-apps = prev.callPackage ./rpicam-apps.nix { };
   };
@@ -13,7 +11,6 @@ in
 
 {
   nixpkgs.overlays = [
-    # libcamera_overlay
     rpicam-apps_overlay
   ];
 
