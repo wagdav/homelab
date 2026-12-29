@@ -52,6 +52,18 @@ in
   hardware.raspberry-pi.firmware = {
     enable = true;
     uboot.enable = true;
+
+    # The SD image's firmware partition is only 30 MiB, and the full
+    # raspberrypifw (GPU firmware and DTBs for every board, ~26 MB) doesn't
+    # fit next to the temporary copies the install script makes. Install
+    # only what a Pi 4 boots with.
+    package = pkgs.runCommand "raspberrypi-firmware-pi4" { } ''
+      src=${pkgs.raspberrypifw}/share/raspberrypi/boot
+      dst=$out/share/raspberrypi/boot
+      mkdir -p $dst
+      cp $src/bootcode.bin $src/start4*.elf $src/fixup4*.dat $src/bcm2711-*.dtb $dst/
+      cp -r $src/overlays $dst/
+    '';
   };
 
   # Full ("real") KMS comes from the default `dtoverlay=vc4-kms-v3d` in
