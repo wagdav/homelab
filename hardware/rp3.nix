@@ -42,6 +42,18 @@ in
   hardware.raspberry-pi.firmware = {
     enable = true;
     uboot.enable = true;
+
+    # The SD image's firmware partition is only 30 MiB, and the full
+    # raspberrypifw (GPU firmware and DTBs for every board, ~26 MB) doesn't
+    # fit next to the temporary copies the install script makes. Install
+    # only what a Pi 3 boots with.
+    package = pkgs.runCommand "raspberrypi-firmware-pi3" { } ''
+      src=${pkgs.raspberrypifw}/share/raspberrypi/boot
+      dst=$out/share/raspberrypi/boot
+      mkdir -p $dst
+      cp $src/bootcode.bin $src/start.elf $src/start_*.elf $src/fixup.dat $src/fixup_*.dat $src/bcm2710-rpi-3-*.dtb $dst/
+      cp -r $src/overlays $dst/
+    '';
   };
 
   networking = {
