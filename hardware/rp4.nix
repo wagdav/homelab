@@ -66,9 +66,16 @@ in
     '';
   };
 
-  # Full ("real") KMS comes from the default `dtoverlay=vc4-kms-v3d` in
-  # nixos-hardware's config.txt (the firmware substitutes vc4-kms-v3d-pi4 on a
-  # Pi 4, which also sets CMA to ~508 MiB). The vc4 kernel driver owns the HDMI
+  # Full ("real") KMS comes from `dtoverlay=vc4-kms-v3d` in config.txt (the
+  # firmware substitutes vc4-kms-v3d-pi4 on a Pi 4). Its default 512 MiB CMA
+  # must fit below 768 MiB, but U-Boot puts the initrd just under 512 MiB,
+  # which leaves no contiguous 512 MiB block and the kernel falls back to
+  # 5 MiB (X then fails to start). 256 MiB always fits above the initrd.
+  hardware.raspberry-pi.configtxt.deviceTreeOverlays.all = [
+    { vc4-kms-v3d.cma-256 = true; }
+  ];
+
+  # The vc4 kernel driver owns the HDMI
   # pipeline and exposes the standard CEC device /dev/cec0 (used by
   # modules/jellyfin-tv.nix); nixos-hardware's fkms-3d option would leave CEC
   # reachable only through /dev/vchiq, and fake KMS is deprecated.
