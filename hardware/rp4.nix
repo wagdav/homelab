@@ -30,14 +30,11 @@ in
     interfaces = [ "wlan0" ];
   };
 
-  hardware = {
-    raspberry-pi."4".bluetooth.enable = true;
-    enableAllFirmware = true;
-  };
+  hardware.enableAllFirmware = true;
 
-  # enableAllFirmware + bluetooth pull in unfree Broadcom firmware, and the
-  # Raspberry Pi firmware/overlays installed below come from the unfree
-  # raspberrypifw package.
+  # enableAllFirmware pulls in unfree Broadcom firmware, and the Raspberry Pi
+  # firmware/overlays installed below come from the unfree raspberrypifw
+  # package.
   nixpkgs.config.allowUnfree = true;
 
   # The SD image's firmware partition. The firmware applies config.txt (from
