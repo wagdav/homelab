@@ -75,7 +75,5 @@ in
     { vc4-kms-v3d.cma-256 = true; }
   ];
 
-  boot.kernelParams = [ "snd_bcm2835.enable_hdmi=1" ];
-
   boot.kernelModules = [ "hidp" ];
 }
