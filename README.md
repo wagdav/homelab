@@ -280,24 +280,17 @@ scripts/snap.sh | swayimg -
 
 ## Raspberry Pi 4 Model B
 
-Mount the firmware's partition:
+The firmware partition is mounted at `/boot/firmware` and managed by
+nixos-hardware: every `nixos-rebuild switch` installs the GPU firmware, device
+trees, overlays, U-Boot and a `config.txt` generated from
+`hardware.raspberry-pi.configtxt` (see [hardware/rp4.nix](./hardware/rp4.nix)).
+Don't edit `config.txt` by hand: the next switch overwrites it.
 
-```
-mount /dev/disk/by-label/FIRMWARE /mnt
-```
-
-Enable audio in the firmware's configuration in `/mnt/config.txt`
-
-```
-dtparam=audio=on
-```
-
-Update the firmware:
+Update the bootloader EEPROM:
 
 ```
 nix-shell -p raspberrypi-eeprom
-mount /dev/disk/by-label/FIRMWARE /mnt
-BOOTFS=/mnt FIRMWARE_RELEASE_STATUS=stable rpi-eeprom-update -d -a
+BOOTFS=/boot/firmware FIRMWARE_RELEASE_STATUS=stable rpi-eeprom-update -d -a
 ```
 
 ### Secrets
