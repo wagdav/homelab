@@ -75,11 +75,6 @@ in
     { vc4-kms-v3d.cma-256 = true; }
   ];
 
-  # The vc4 kernel driver owns the HDMI
-  # pipeline and exposes the standard CEC device /dev/cec0 (used by
-  # modules/jellyfin-tv.nix); nixos-hardware's fkms-3d option would leave CEC
-  # reachable only through /dev/vchiq, and fake KMS is deprecated.
-
   # Full KMS exposes a DRM device; use the modesetting driver for X.
   services.xserver.videoDrivers = lib.mkBefore [ "modesetting" "fbdev" ];
 
