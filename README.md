@@ -153,7 +153,7 @@ sudo nix-collect-garbage -d  # also delete old system old configurations
 This is documented in the [Cleaning the Nix Store](https://nixos.org/nixos/manual/index.html#sec-nix-gc)
 section of the NixOS manual.
 
-The builtin functions of the Nix evaulator are listed
+The builtin functions of the Nix evaluator are listed
 [here](https://nixos.org/nix/manual/#ssec-builtins).
 
 See the version of this repository from which the system's configuration was
@@ -197,7 +197,7 @@ nix-repl> rpicam = pkgs.callPackage ./modules/camera-rpi-v1/rpicam-apps.nix {}
 nix-repl> :b rpicam
 ```
 
-or with a single `nix build` commmand:
+or with a single `nix build` command:
 
 ```
 nix build -f - <<EOF
